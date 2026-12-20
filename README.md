@@ -2,6 +2,7 @@
 こんにちは👋
 
 フリーランス用のページを用意してますのでご用の際はこちらよりお願いします。
+
 https://hisashi-kato-v2.github.io/hisashi-kato-v2/
 
 
