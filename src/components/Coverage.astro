@@ -1,0 +1,35 @@
+---
+import type { SiteContent } from "../data/index.ts";
+
+type Props = { coverage: SiteContent["services"]["coverage"] };
+const { coverage } = Astro.props;
+---
+
+<figure>
+  <figcaption class="text-xl leading-normal font-bold text-navy">{coverage.title}</figcaption>
+  <ol class="mt-5 grid grid-cols-6 border-b border-navy/30 pb-3">
+    {
+      coverage.steps.map((step) => (
+        <li class="pr-1 text-xs leading-snug text-navy [word-break:auto-phrase] sm:text-sm md:text-base">{step}</li>
+      ))
+    }
+  </ol>
+  {
+    coverage.ranges.map((range) => (
+      <div class="mt-5">
+        <p class:list={["text-sm md:text-base", range.emphasis ? "font-bold text-navy" : "text-muted"]}>
+          {range.label}
+          <span class="sr-only">
+            {[...new Set([coverage.steps[range.from - 1], coverage.steps[range.to - 1]])].join(" – ")}
+          </span>
+        </p>
+        <div class="mt-2 grid grid-cols-6" aria-hidden="true">
+          <div
+            class:list={["coverage-bar h-3 md:h-4", range.emphasis ? "bg-deck" : "bg-navy/30"]}
+            style={`grid-column: ${range.from} / ${range.to + 1}`}
+          />
+        </div>
+      </div>
+    ))
+  }
+</figure>

@@ -1,0 +1,25 @@
+---
+import type { SiteContent } from "../data/index.ts";
+import Section from "./Section.astro";
+
+type Props = { content: SiteContent };
+const { site, achievements } = Astro.props.content;
+---
+
+<Section id="achievements" title={site.sections.achievements.title} lead={achievements.lead}>
+  <ul class="grid gap-x-8 md:grid-cols-2">
+    {
+      achievements.items.map((item) => (
+        <li class="flex flex-col items-start border-t-2 border-navy pt-5 pb-12">
+          <p class="text-muted">{item.category}</p>
+          <h3 class="mt-2 text-xl md:text-2xl">{item.title}</h3>
+          <p class="mt-4 max-w-[36em]">{item.text}</p>
+          <a href={`#${item.experienceId}`} class="text-link mt-3 inline-block py-2 font-medium text-navy">
+            {achievements.linkLabel}
+            <span class="sr-only">（{item.category}）</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

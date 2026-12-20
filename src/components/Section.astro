@@ -15,13 +15,13 @@ const tones = {
 const heading = tone === "navy" ? "text-white" : "";
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class:list={["py-20 md:py-32", tones[tone]]}>
+<section id={id} aria-labelledby={`${id}-title`} class:list={["py-20 md:py-28", tones[tone]]}>
   <div class="wrap">
     <div class="mb-12 grid items-baseline gap-x-8 gap-y-4 md:mb-16 lg:grid-cols-12">
       <h2
         id={`${id}-title`}
         lang="en"
-        class:list={["text-[2.5rem] leading-none font-semibold tracking-[-0.03em] md:text-6xl lg:col-span-4", heading]}
+        class:list={["text-[2.5rem] leading-none font-semibold tracking-[-0.03em] md:text-5xl lg:col-span-4 lg:text-[2.75rem] xl:text-[3.25rem]", heading]}
       >
         {title}
       </h2>

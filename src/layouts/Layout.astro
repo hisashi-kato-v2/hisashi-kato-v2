@@ -1,29 +1,40 @@
 ---
+import { getImage } from "astro:assets";
+import photo from "../assets/profile.jpg";
 import "../styles/global.css";
 import type { SiteContent } from "../data/index.ts";
 import { withBase } from "../lib/url.ts";
 
 type Props = { content: SiteContent };
 
-const { site, profile, skills, contact } = Astro.props.content;
+const { site, profile, services, skills, contact } = Astro.props.content;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(withBase("og.png"), Astro.site).href;
 
+const photoUrl = new URL((await getImage({ src: photo, width: 800 })).src, Astro.site).href;
 const profileUrls = contact.links.flatMap((link) => link.url ?? []);
 
 const person = {
-  "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
   alternateName: profile.nameEn,
-  jobTitle: profile.jobTitle,
+  jobTitle: profile.jobTitleEn.split(" / "),
   description: site.description,
   url: canonical,
+  image: photoUrl,
   address: { "@type": "PostalAddress", addressRegion: profile.location, addressCountry: "JP" },
-  knowsAbout: skills.groups.flatMap((group) => group.items),
+  knowsAbout: [...services.items.map((service) => service.name), ...skills.groups.flatMap((group) => group.items)],
   ...(profileUrls.length > 0 && { sameAs: profileUrls }),
 };
-const jsonLd = JSON.stringify(person).replaceAll("<", "\\u003c");
+const profilePage = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: canonical,
+  name: site.title,
+  inLanguage: site.lang,
+  mainEntity: person,
+};
+const jsonLd = JSON.stringify(profilePage).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>

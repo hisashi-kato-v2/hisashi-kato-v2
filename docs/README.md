@@ -33,15 +33,17 @@ pnpm dev
 | --- | --- |
 | **募集状況・稼働開始時期・契約条件** | `availability.ts` |
 | **メールアドレス・フォーム・SNS** | `socials.ts` |
-| プロフィール、キャッチコピー、趣味 | `profile.ts` |
-| サービス、対応可能なポジション | `services.ts` |
-| 強み、対応範囲の図 | `strengths.ts` |
+| プロフィール、キャッチコピー、社会活動 | `profile.ts` |
+| 企業の課題、サービス、対応範囲の図 | `services.ts` |
+| 代表実績 | `achievements.ts` |
 | 職務経歴 | `experiences.ts` |
 | 技術スタック | `skills.ts` |
 | ページタイトル、説明文、ボタン、ナビゲーション | `site.ts` |
 
 - 募集状況は `availability.ts` の `status` を `open` / `limited` / `closed` に変えると、Hero と Availability の両方に反映されます。
 - 連絡先は `null` の間は表示されません。SNSのリンクに `cta` を付けると、問い合わせ用のボタンになります。`email`、`formUrl`、`cta` 付きのリンクが1つもないと「準備中」と表示され、ビルド時に警告が出ます。
+- 問い合わせフォームを公開したら `socials.ts` の `formUrl` にURLを入れます。最優先のボタンとして表示されます。
+- 実務経験のある領域と、これから取り組みたい領域は分けて書きます（`services.ts` の `exploring`、`availability.ts` の `interests`）。
 - 写真は `src/assets/profile.jpg` を差し替えます（縦横比 5:6、位置情報などのEXIFは削除しておく）。
 - 氏名やキャッチコピーを変えたら `pnpm og` を実行し、`public/` の画像もコミットしてください。
 
@@ -84,4 +86,6 @@ src/
 ## 今後の拡張
 
 - **英語版**: `src/data/` と同じ型のコンテンツ `en` を用意し、`src/pages/en/index.astro` で `<HomePage content={en} />` を表示します。公開時に `Layout.astro` へ `hreflang` を追加してください。
-- **ブログ・制作物**: Astro の Content Collections と `src/pages/` へのページ追加で対応できます。
+- **ブログ・コラム、個人開発プロダクト**: Astro の Content Collections と `src/pages/` へのページ追加で対応できます。
+- **プロジェクト詳細ページ**: `experiences.ts` の各案件に `id` があります。`src/pages/projects/[id].astro` を追加して `getStaticPaths` で使います。
+- **アクセス解析**: `src/layouts/Layout.astro` の `<head>` に計測タグを追加します。Cookie を使うサービスの場合は、プライバシーポリシーと同意の要否も確認してください。

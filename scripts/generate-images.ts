@@ -25,7 +25,7 @@ const towers = [150, 450, 750, 1050]
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none">
   <rect width="1200" height="630" fill="#fff"/>
   <g font-family="Hiragino Sans" fill="${NAVY}" font-weight="700">
-    <text x="72" y="104" font-size="30">${profile.name}<tspan dx="20" font-size="24" font-weight="400" fill="#566171">独立系ソフトウェアエンジニア</tspan></text>
+    <text x="72" y="104" font-size="30">${profile.name}<tspan dx="20" font-size="24" font-weight="400" fill="#566171">${profile.jobTitleEn}</tspan></text>
     <text x="70" y="218" font-size="64">${a}${b}</text>
     <text x="70" y="312" font-size="64">${c}${d}</text>
   </g>

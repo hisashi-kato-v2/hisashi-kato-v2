@@ -2,15 +2,14 @@
 import type { SiteContent } from "../data/index.ts";
 import Layout from "../layouts/Layout.astro";
 import About from "./About.astro";
+import Achievements from "./Achievements.astro";
 import Availability from "./Availability.astro";
 import Contact from "./Contact.astro";
 import Experience from "./Experience.astro";
 import Footer from "./Footer.astro";
 import Header from "./Header.astro";
 import Hero from "./Hero.astro";
-import Personal from "./Personal.astro";
 import Services from "./Services.astro";
-import Strengths from "./Strengths.astro";
 import TechStack from "./TechStack.astro";
 
 type Props = { content: SiteContent };
@@ -23,10 +22,9 @@ const { content } = Astro.props;
     <Hero content={content} />
     <About content={content} />
     <Services content={content} />
-    <Strengths content={content} />
+    <Achievements content={content} />
     <Experience content={content} />
     <TechStack content={content} />
-    <Personal content={content} />
     <Availability content={content} />
     <Contact content={content} />
   </main>

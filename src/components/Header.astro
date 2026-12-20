@@ -4,7 +4,7 @@ import Mark from "./Mark.astro";
 
 type Props = { content: SiteContent };
 const { site, profile } = Astro.props.content;
-const sections = Object.entries(site.sections).map(([id, section]) => ({ id, ...section }));
+const sections = Object.entries(site.sections).map(([id, section]) => ({ id, inNav: section.inNav, title: "navTitle" in section ? section.navTitle : section.title }));
 ---
 
 <header class="sticky top-0 z-40 border-b border-rule bg-white">

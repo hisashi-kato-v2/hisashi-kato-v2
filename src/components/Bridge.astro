@@ -20,7 +20,7 @@ const cables = Array.from({ length: 9 }, (_, i) => {
   {
     domains.map((domain) => (
       <li class="min-w-0 text-center">
-        <div class="relative h-[clamp(8.5rem,21vw,17rem)]" aria-hidden="true">
+        <div class="relative h-[clamp(8.5rem,19vw,15.5rem)]" aria-hidden="true">
           <svg class="bridge-span absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
             <path d={cables} class="stroke-navy/45" stroke-width="1" vector-effect="non-scaling-stroke" />
             <path d={`M0 ${DECK}H100`} class="stroke-deck [stroke-width:4] md:[stroke-width:5]" vector-effect="non-scaling-stroke" />

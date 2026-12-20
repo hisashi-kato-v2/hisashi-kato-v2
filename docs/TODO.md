@@ -1,27 +1,19 @@
-# 公開前の確認事項
+# 確認事項
 
-このリポジトリは公開されています。未公開の社名や連絡先をこのファイルに書かないでください。
+このリポジトリは公開されています。未公開の社名、団体名、具体的な数値、連絡先をこのファイルに書かないでください。
 
-## 公開前に必要
+## 確認してほしいこと
 
-- [x] 問い合わせ先を決める（LinkedIn） → `src/data/socials.ts`
-- [ ] GitHub・X を公開するか決める → `src/data/socials.ts`
-- [ ] GitHub と LinkedIn のプロフィールの内容から、伏せている勤務先・取引先が推測できないか確認する
-- [ ] 氏名の英語表記「Hisashi Kato」を確認する → `src/data/profile.ts`
-- [ ] 各プロジェクトの匿名表記と説明が、契約上の守秘義務に触れないか確認する → `src/data/experiences.ts`
-- [x] Pages の Source を GitHub Actions に変更する
+- [ ] 各案件の匿名表記、期間、説明が、契約上の守秘義務に触れないか → `src/data/experiences.ts`
+- [ ] GitHub と LinkedIn のプロフィールから、伏せている勤務先・取引先が推測できないか
+- [ ] 「1人目エンジニア・開発責任者候補」の案件の契約形態。フリーランスとして掲載している → `src/data/experiences.ts`
+- [ ] 「仕事で大切にしていること」と社会活動の説明が自分の考えと合っているか → `src/data/profile.ts`
+- [ ] Terraform と TanStack Query の実務経験。経歴の使用技術には出てこない → `src/data/skills.ts`
 
-## 文章の確認（依頼内容をもとにした下書き）
+## 決まったら反映
 
-- [ ] 「仕事に対する考え方」3項目が自分の考えと合っているか → `src/data/profile.ts`
-- [ ] 趣味の説明文 → `src/data/profile.ts`
-- [ ] 「経験のある役割」と「ご相談を歓迎する役割」の分類。テックリードは後者に入れている → `src/data/services.ts`
-- [ ] 技術スタックがすべて実務経験のあるものか → `src/data/skills.ts`
-- [ ] AI関連テーマのうち、実務で実践済みのもの → `src/data/strengths.ts`
-
-## 情報が揃ったら追加
-
-- [ ] 各プロジェクトの参画時期（`period`）。現在の掲載順は時系列ではない → `src/data/experiences.ts`
+- [ ] 問い合わせフォームのURL → `src/data/socials.ts` の `formUrl`
+- [ ] 実績の具体的な数値（公開の了承が取れたものだけ） → `src/data/achievements.ts`、`src/data/experiences.ts`
+- [ ] NPO法人の名称（団体の了承が取れたら） → `src/data/profile.ts`
 - [ ] 稼働開始可能時期 → `src/data/availability.ts`
-- [ ] 公開可能な企業名・サービス名
-- [ ] NPO法人の名称と活動内容
+- [ ] GitHub・X を公開するか → `src/data/socials.ts`

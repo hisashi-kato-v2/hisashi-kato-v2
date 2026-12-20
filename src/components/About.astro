@@ -7,10 +7,11 @@ import Section from "./Section.astro";
 type Props = { content: SiteContent };
 const { site, profile } = Astro.props.content;
 const { about } = profile;
+const { community } = about;
 ---
 
 <Section id="about" title={site.sections.about.title} lead={about.statement}>
-  <div class="grid gap-8 lg:grid-cols-12">
+  <div class="grid gap-x-8 gap-y-10 lg:grid-cols-12">
     <div class="lg:col-span-4">
       <Image
         src={photo}
@@ -20,22 +21,35 @@ const { about } = profile;
         class="mb-6 h-auto w-64 rounded-[3px] lg:w-80"
       />
       <p class="text-2xl font-bold text-navy">{profile.name}</p>
-      <p class="mt-1 text-muted">{profile.jobTitle}<br />{profile.location}</p>
+      <p class="mt-1 text-muted">{profile.location}</p>
     </div>
-    <div class="max-w-[42em] space-y-6 lg:col-span-8">
-      {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <div class="lg:col-span-8">
+      <div class="max-w-[42em] space-y-6">
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <h3 class="mt-12 text-xl">{about.principlesTitle}</h3>
+      <dl class="mt-4 border-t-2 border-navy">
+        {
+          about.principles.map((principle) => (
+            <div class="grid gap-x-8 gap-y-1 border-b border-rule py-4 md:grid-cols-2">
+              <dt class="font-bold text-navy [word-break:auto-phrase]">{principle.title}</dt>
+              <dd>{principle.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </div>
 
-  <h3 class="mt-20 text-xl">{about.principlesTitle}</h3>
-  <ul class="mt-6 grid gap-x-10 border-t-2 border-navy md:grid-cols-3">
-    {
-      about.principles.map((principle) => (
-        <li class="border-b border-rule py-7 md:border-0">
-          <h4 class="text-lg">{principle.title}</h4>
-          <p class="mt-3">{principle.text}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="mt-16 grid gap-x-8 gap-y-4 border-t-2 border-navy pt-6 md:mt-20 lg:grid-cols-12">
+    <h3 class="text-xl md:text-2xl lg:col-span-4">{community.title}</h3>
+    <div class="lg:col-span-8">
+      <p class="max-w-[42em]">{community.text}</p>
+      <ul class="mt-5 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+        {community.items.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="mt-6 text-muted">{community.note}</p>
+    </div>
+  </div>
 </Section>

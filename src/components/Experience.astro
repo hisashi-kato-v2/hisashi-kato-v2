@@ -8,53 +8,67 @@ const { labels } = experiences;
 ---
 
 <Section id="experience" title={site.sections.experience.title} lead={experiences.lead}>
-  <ol>
-    {
-      experiences.stages.map((stage) => (
-        <li class="grid gap-x-8 lg:grid-cols-12">
-          <div class="border-t-2 border-navy pt-6 lg:col-span-4">
-            <div class="lg:sticky lg:top-28">
-              <h3 class="text-2xl">{stage.title}</h3>
-              <p class="mt-1 text-muted">{stage.period}</p>
-            </div>
-          </div>
-          <ul class="pb-16 lg:col-span-8 lg:border-t-2 lg:border-navy">
-            {stage.projects.map((project) => (
-              <li class="border-b border-rule py-8 last:border-0 lg:first:pt-6">
-                <h4 class="text-xl md:text-2xl">{project.title}</h4>
-                <p class="mt-1 text-muted">
-                  {project.client}
-                  {project.period && <span class="ml-4">{project.period}</span>}
+  {
+    experiences.stages.map((stage) => (
+      <div class="mb-16">
+        <div class="flex flex-wrap items-baseline gap-x-5 border-b-2 border-navy pb-3">
+          <h3 class="text-2xl">{stage.title}</h3>
+          <p class="text-muted">{stage.period}</p>
+        </div>
+        <ol>
+          {stage.projects.map((project) => (
+            <li id={project.id} class="grid gap-x-8 gap-y-2 border-b border-rule py-7 lg:grid-cols-12">
+              <p class="text-muted lg:col-span-4 lg:pt-0.5">{project.period}</p>
+              <div class="lg:col-span-8">
+                <h4 class="text-lg md:text-xl">{project.title}</h4>
+                <p class="mt-1">
+                  <span class="font-bold">{project.role}</span>
+                  <span class="text-muted">（{project.industry}）</span>
                 </p>
-                <p class="mt-4 max-w-[42em]">{project.text}</p>
-                <dl class="mt-5 grid gap-x-6 gap-y-2 text-[0.9375rem] sm:grid-cols-[7.5em_1fr]">
-                  <dt class="font-bold text-navy">{labels.role}</dt>
-                  <dd class="mb-2 sm:mb-0">{project.role}</dd>
-                  {project.work.length > 0 && (
-                    <>
-                      <dt class="font-bold text-navy">{labels.work}</dt>
-                      <dd class="mb-2 sm:mb-0">
-                        <ul class="grid gap-x-6 sm:grid-cols-2">
-                          {project.work.map((item) => (
-                            <li>{item}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </>
-                  )}
-                  {project.tech.length > 0 && (
-                    <>
-                      <dt class="font-bold text-navy">{labels.tech}</dt>
-                      <dd class="text-muted">{project.tech.join(", ")}</dd>
-                    </>
-                  )}
-                </dl>
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))
-    }
-  </ol>
+                <p class="mt-3 max-w-[42em]">{project.summary}</p>
+                {project.result && (
+                  <p class="mt-3 max-w-[42em] border-l-2 border-deck pl-4">
+                    <span class="font-bold text-navy">{labels.result}</span>
+                    <br />
+                    {project.result}
+                  </p>
+                )}
+                <details class="group mt-2">
+                  <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-navy decoration-deck decoration-2 underline-offset-8 hover:underline [&::-webkit-details-marker]:hidden">
+                    <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M0 6h12" />
+                      <path class="group-open:hidden" d="M6 0v12" />
+                    </svg>
+                    {project.tech.length > 0 ? labels.details : labels.detailsWithoutTech}
+                    <span class="sr-only">（{project.title}）</span>
+                  </summary>
+                  <dl class="space-y-4 pt-2 pb-3 text-[0.9375rem]">
+                    {project.work.map((group) => (
+                      <div>
+                        <dt class="font-bold text-navy">{group.title ?? labels.work}</dt>
+                        <dd>
+                          <ul class="mt-1 grid gap-x-8 sm:grid-cols-2">
+                            {group.items.map((item) => (
+                              <li>{item}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    ))}
+                    {project.tech.length > 0 && (
+                      <div>
+                        <dt class="font-bold text-navy">{labels.tech}</dt>
+                        <dd class="mt-1">{project.tech.join(", ")}</dd>
+                      </div>
+                    )}
+                  </dl>
+                </details>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))
+  }
   <p class="text-[0.9375rem] text-muted">{experiences.note}</p>
 </Section>

@@ -7,23 +7,33 @@ type Props = { content: SiteContent };
 const { site, availability } = Astro.props.content;
 ---
 
-<Section id="availability" title={site.sections.availability.title} lead={availability.lead} tone="mist">
-  <div class="grid gap-x-8 gap-y-14 lg:grid-cols-12">
+<Section id="availability" title={site.sections.availability.title} lead={availability.lead}>
+  <div class="grid gap-x-8 gap-y-12 lg:grid-cols-12">
     <div class="lg:col-span-4">
       <Status availability={availability} />
       <p class="mt-4">{availability.text}</p>
     </div>
     <div class="lg:col-span-8">
-      <h3 class="text-xl">{availability.interestsTitle}</h3>
-      <ul class="mt-4 grid gap-x-8 border-t-2 border-navy sm:grid-cols-2">
-        {availability.interests.map((item) => <li class="border-b border-navy/20 py-3">{item}</li>)}
-      </ul>
+      <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+        {
+          availability.interests.map((group) => (
+            <div>
+              <h3 class="text-lg">{group.title}</h3>
+              <ul class="mt-3 border-t-2 border-navy">
+                {group.items.map((item) => (
+                  <li class="border-b border-rule py-3">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
 
-      <h3 class="mt-14 text-xl">{availability.termsTitle}</h3>
-      <dl class="mt-4 border-t-2 border-navy">
+      <h3 class="mt-12 text-lg">{availability.termsTitle}</h3>
+      <dl class="mt-3 border-t-2 border-navy">
         {
           availability.terms.map((term) => (
-            <div class="grid grid-cols-[6.5em_1fr] gap-x-4 border-b border-navy/20 py-3">
+            <div class="grid grid-cols-[6.5em_1fr] gap-x-4 border-b border-rule py-3">
               <dt class="font-bold text-navy">{term.label}</dt>
               <dd>{term.value}</dd>
             </div>

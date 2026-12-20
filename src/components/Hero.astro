@@ -7,21 +7,25 @@ type Props = { content: SiteContent };
 const { site, profile, availability } = Astro.props.content;
 ---
 
-<section aria-labelledby="hero-title" class="overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24">
+<section aria-labelledby="hero-title" class="overflow-hidden pt-10 pb-16 md:pt-14 md:pb-24">
   <div class="wrap">
+    <div class="mb-6 text-navy md:mb-8" lang="en">
+      <p class="text-xl leading-tight font-bold tracking-[0.06em] uppercase md:text-2xl">{profile.nameEn}</p>
+      <p class="mt-1.5 text-[0.9375rem] leading-snug font-medium text-muted md:text-lg">{profile.jobTitleEn}</p>
+    </div>
     <h1 id="hero-title" class="text-[min(8vw,3rem)] leading-[1.4] tracking-[0.01em] [text-wrap:wrap] sm:text-[clamp(2rem,5.3vw,4.25rem)] sm:leading-[1.35]">
       {profile.headline.map((phrase) => <span class="inline-block">{phrase}</span>)}
     </h1>
-    <div class="mt-8 grid items-end gap-x-8 gap-y-8 md:mt-10 lg:grid-cols-12">
+    <div class="mt-6 grid items-end gap-x-8 gap-y-8 md:mt-8 lg:grid-cols-12">
       <p class="max-w-[38em] md:text-lg md:leading-[1.9] lg:col-span-7">{profile.lead}</p>
       <div class="lg:col-span-5 lg:justify-self-end">
         <Status availability={availability} />
         <div class="mt-4 flex flex-wrap gap-3 max-sm:text-[0.9375rem]">
           <a href="#contact" class="button bg-navy text-white hover:bg-deck">{site.heroCta}</a>
-          <a href="#experience" class="button border border-navy text-navy hover:bg-navy hover:text-white">{site.heroSubCta}</a>
+          <a href="#achievements" class="button border border-navy text-navy hover:bg-navy hover:text-white">{site.heroSubCta}</a>
         </div>
       </div>
     </div>
   </div>
-  <div class="mt-10 md:mt-12"><Bridge domains={profile.domains} /></div>
+  <div class="mt-10"><Bridge domains={profile.domains} /></div>
 </section>

@@ -12,7 +12,7 @@ export type ContactLink = {
 // TODO: 公開用メールアドレスを設定する
 const email: string | null = null;
 
-// TODO: 外部の問い合わせフォーム（Googleフォームなど）を使う場合はURLを設定する
+// TODO: 問い合わせフォームを公開したらURLを設定する。設定すると最優先のボタンになる
 const formUrl: string | null = null;
 
 // TODO: GitHub と X は、公開する場合にURLを設定する
@@ -31,7 +31,7 @@ export const contact = {
   formUrl: formUrl as string | null,
   links,
   lead: "まだ形になっていない段階のご相談も歓迎します。",
-  text: "「何から手をつければよいか分からない」「社内で意見が分かれている」といった状況でも構いません。次の内容を分かる範囲で添えていただけると、お返事がスムーズです。",
+  text: "次の内容を分かる範囲で添えていただけると、お返事がスムーズです。",
   topics: ["事業やプロダクトの概要", "いま困っていること、実現したいこと", "希望する時期と関わり方"],
   emailLabel: "メールで相談する",
   emailSubject: "業務委託のご相談",
