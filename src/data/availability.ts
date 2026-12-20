@@ -48,7 +48,7 @@ export const availability = {
   terms: [
     { label: "契約", value: "業務委託契約（企業との直接契約を歓迎）" },
     { label: "働き方", value: "リモートワーク中心" },
-    { label: "稼働", value: "週3〜4日程度を中心に相談可能" },
+    { label: "稼働", value: "柔軟に相談可能" },
     { label: "開始時期", value: startFrom },
     { label: "単価・条件", value: "内容に応じて個別にご相談" },
   ],
