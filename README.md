@@ -1,9 +1,10 @@
 ### Hi there 
-新しくアカウント作りました👋
+こんにちは👋
+
+フリーランス用のページを用意してますのでご用の際はこちらよりお願いします。
+https://hisashi-kato-v2.github.io/hisashi-kato-v2/
 
 
- 以下同一アカウント
- - https://github.com/phc-kato
 <!--
 **hisashi-kato-v2/hisashi-kato-v2** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
