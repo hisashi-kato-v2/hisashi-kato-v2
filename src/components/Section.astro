@@ -1,0 +1,32 @@
+---
+type Props = {
+  id: string;
+  title: string;
+  lead?: string;
+  tone?: "white" | "mist" | "navy";
+};
+
+const { id, title, lead, tone = "white" } = Astro.props;
+const tones = {
+  white: "",
+  mist: "bg-mist",
+  navy: "bg-navy text-white",
+};
+const heading = tone === "navy" ? "text-white" : "";
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class:list={["py-20 md:py-32", tones[tone]]}>
+  <div class="wrap">
+    <div class="mb-12 grid items-baseline gap-x-8 gap-y-4 md:mb-16 lg:grid-cols-12">
+      <h2
+        id={`${id}-title`}
+        lang="en"
+        class:list={["text-[2.5rem] leading-none font-semibold tracking-[-0.03em] md:text-6xl lg:col-span-4", heading]}
+      >
+        {title}
+      </h2>
+      {lead && <p class:list={["text-lg leading-relaxed font-bold text-balance [word-break:auto-phrase] md:text-xl lg:col-span-8", heading || "text-navy"]}>{lead}</p>}
+    </div>
+    <slot />
+  </div>
+</section>

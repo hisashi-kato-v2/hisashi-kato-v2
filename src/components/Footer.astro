@@ -1,0 +1,15 @@
+---
+import type { SiteContent } from "../data/index.ts";
+
+type Props = { content: SiteContent };
+const { site, profile } = Astro.props.content;
+---
+
+<footer class="bg-navy text-white">
+  <div class="wrap">
+    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/30 py-8 text-sm">
+      <p>© {new Date().getFullYear()} <span lang="en">{profile.nameEn}</span></p>
+      <a href="#main" class="text-link inline-block py-2 focus-visible:outline-white">{site.backToTop}</a>
+    </div>
+  </div>
+</footer>

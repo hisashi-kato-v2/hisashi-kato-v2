@@ -1,0 +1,63 @@
+---
+import "../styles/global.css";
+import type { SiteContent } from "../data/index.ts";
+import { withBase } from "../lib/url.ts";
+
+type Props = { content: SiteContent };
+
+const { site, profile, skills, contact } = Astro.props.content;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(withBase("og.png"), Astro.site).href;
+
+const profileUrls = contact.links.flatMap((link) => link.url ?? []);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.nameEn,
+  jobTitle: profile.jobTitle,
+  description: site.description,
+  url: canonical,
+  address: { "@type": "PostalAddress", addressRegion: profile.location, addressCountry: "JP" },
+  knowsAbout: skills.groups.flatMap((group) => group.items),
+  ...(profileUrls.length > 0 && { sameAs: profileUrls }),
+};
+const jsonLd = JSON.stringify(person).replaceAll("<", "\\u003c");
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={site.ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={withBase("favicon.svg")} type="image/svg+xml" />
+    <link rel="icon" href={withBase("favicon-48.png")} type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href={withBase("apple-touch-icon.png")} />
+    <link rel="sitemap" href={withBase("sitemap-index.xml")} />
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+  </head>
+  <body>
+    <a href="#main" class="button fixed top-2 left-2 z-50 -translate-y-24 bg-navy text-white focus:translate-y-0">
+      {site.skipLink}
+    </a>
+    <slot />
+  </body>
+</html>

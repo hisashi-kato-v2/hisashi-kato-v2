@@ -1,0 +1,42 @@
+---
+import type { SiteContent } from "../data/index.ts";
+
+/**
+ * 1区画 = 1本の塔と、両側に伸びる橋桁。
+ * 区画を並べると隣の橋桁とつながるので、画面幅が変わっても図とラベルがずれない。
+ */
+type Props = { domains: SiteContent["profile"]["domains"] };
+const { domains } = Astro.props;
+
+const DECK = 84;
+const cables = Array.from({ length: 9 }, (_, i) => {
+  const reach = 5.2 * (i + 1);
+  const top = 52 - i * 5.4;
+  return `M50 ${top.toFixed(1)}L${(50 - reach).toFixed(1)} ${DECK}M50 ${top.toFixed(1)}L${(50 + reach).toFixed(1)} ${DECK}`;
+}).join("");
+---
+
+<ul class="grid grid-cols-4">
+  {
+    domains.map((domain) => (
+      <li class="min-w-0 text-center">
+        <div class="relative h-[clamp(8.5rem,21vw,17rem)]" aria-hidden="true">
+          <svg class="bridge-span absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+            <path d={cables} class="stroke-navy/45" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <path d={`M0 ${DECK}H100`} class="stroke-deck [stroke-width:4] md:[stroke-width:5]" vector-effect="non-scaling-stroke" />
+          </svg>
+          <svg class="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+            <path d={`M50 3V${DECK - 1}`} class="stroke-navy [stroke-width:3] md:[stroke-width:5]" vector-effect="non-scaling-stroke" />
+            <path d={`M50 ${DECK + 1}V100`} class="stroke-navy [stroke-width:5] md:[stroke-width:9]" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+        <p class="mt-4 text-[0.8125rem] leading-tight font-bold text-navy sm:text-lg md:text-2xl md:font-semibold" lang="en">
+          {domain.name}
+        </p>
+        <p class="mx-auto mt-2 max-w-[13em] px-1 text-xs leading-relaxed text-muted [word-break:auto-phrase] sm:text-sm md:max-w-none md:text-base">
+          {domain.text}
+        </p>
+      </li>
+    ))
+  }
+</ul>

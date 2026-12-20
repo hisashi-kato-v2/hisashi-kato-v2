@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", Meiryo, sans-serif;
+
+  --color-navy: #12284b;
+  --color-ink: #1d2734;
+  --color-muted: #566171;
+  --color-rule: #d5dbe3;
+  --color-mist: #f2f5f8;
+  --color-deck: #cb3d22;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    line-height: 1.9;
+    line-break: strict;
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-navy);
+    font-weight: 700;
+    line-height: 1.45;
+    font-feature-settings: "palt";
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-deck);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+@utility button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem clamp(1rem, 4vw, 1.5rem);
+  border-radius: 3px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.2s;
+
+  &:hover {
+    text-decoration-color: var(--color-deck);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* 橋: 塔から両側へ橋桁が伸び、中央でつながる */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .bridge-span {
+    animation: span-out 1.3s 0.1s cubic-bezier(0.65, 0, 0.2, 1) backwards;
+  }
+
+  @supports (animation-timeline: view()) {
+    .coverage-bar {
+      animation: bar-out linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+  }
+}
+
+@keyframes span-out {
+  from {
+    clip-path: inset(0 36%);
+  }
+  to {
+    clip-path: inset(0 0);
+  }
+}
+
+@keyframes bar-out {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0);
+  }
+}

@@ -1,0 +1,73 @@
+---
+import type { SiteContent } from "../data/index.ts";
+import Section from "./Section.astro";
+
+type Props = { content: SiteContent };
+const { site, contact } = Astro.props.content;
+const published = contact.links.filter((link) => link.url);
+const links = published.filter((link) => !link.cta);
+const ctaLinks = published.filter((link) => link.cta);
+const hasDirectContact = Boolean(contact.email || contact.formUrl || ctaLinks.length);
+
+if (!hasDirectContact) {
+  console.warn("[contact] 問い合わせ先が未設定です。src/data/socials.ts に email、formUrl、cta付きのリンクのいずれかを設定してください。");
+}
+---
+
+<Section id="contact" title={site.sections.contact.title} lead={contact.lead} tone="navy">
+  <div class="lg:ml-[calc((100%+2rem)/3)]">
+    <p class="max-w-[42em]">{contact.text}</p>
+    <ul class="mt-6 list-disc space-y-1 pl-5 marker:text-white/60">
+      {contact.topics.map((topic) => <li>{topic}</li>)}
+    </ul>
+
+    {
+      hasDirectContact ? (
+        <div class="mt-10 flex flex-wrap gap-4">
+          {contact.email && (
+            <a
+              href={`mailto:${contact.email}?subject=${encodeURIComponent(contact.emailSubject)}`}
+              class="button bg-white text-navy hover:bg-deck hover:text-white focus-visible:outline-white"
+            >
+              {contact.emailLabel}
+            </a>
+          )}
+          {contact.formUrl && (
+            <a
+              href={contact.formUrl}
+              rel="noopener"
+              class="button border border-white text-white hover:bg-white hover:text-navy focus-visible:outline-white"
+            >
+              {contact.formLabel}
+            </a>
+          )}
+          {ctaLinks.map((link) => (
+            <a
+              href={link.url}
+              rel="me noopener"
+              class="button bg-white text-navy hover:bg-deck hover:text-white focus-visible:outline-white"
+            >
+              {link.cta}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="mt-10 border-t border-white/30 pt-6 text-lg font-bold">{contact.pending}</p>
+      )
+    }
+
+    {
+      links.length > 0 && (
+        <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-2">
+          {links.map((link) => (
+            <li>
+              <a href={link.url} rel="me noopener" class="text-link inline-block py-2 focus-visible:outline-white">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</Section>

@@ -1,0 +1,28 @@
+---
+import type { SiteContent } from "../data/index.ts";
+import Section from "./Section.astro";
+
+type Props = { content: SiteContent };
+const { site, skills } = Astro.props.content;
+const rows = [
+  ...skills.groups.map((group) => ({ ...group, lang: "en" })),
+  { ...skills.exploring, lang: undefined },
+];
+---
+
+<Section id="stack" title={site.sections.stack.title} lead={skills.lead} tone="mist">
+  <dl class="border-b border-navy/20">
+    {
+      rows.map((row) => (
+        <div class="grid gap-x-8 gap-y-1 border-t border-navy/20 py-5 lg:grid-cols-12">
+          <dt class="font-bold text-navy lg:col-span-4" lang={row.lang}>
+            {row.name}
+          </dt>
+          <dd class="lg:col-span-8" lang="en">
+            {row.items.join(", ")}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</Section>

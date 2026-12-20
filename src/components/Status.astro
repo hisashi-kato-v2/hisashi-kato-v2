@@ -1,0 +1,12 @@
+---
+import type { SiteContent } from "../data/index.ts";
+
+type Props = { availability: SiteContent["availability"] };
+const { availability } = Astro.props;
+const dot = { open: "bg-deck", limited: "border-2 border-deck", closed: "border-2 border-muted" }[availability.status];
+---
+
+<p class="flex items-center gap-3 font-bold text-navy">
+  <span class:list={["size-2.5 shrink-0 rounded-full", dot]} aria-hidden="true"></span>
+  {availability.label}
+</p>

@@ -1,0 +1,77 @@
+---
+import type { SiteContent } from "../data/index.ts";
+import Mark from "./Mark.astro";
+
+type Props = { content: SiteContent };
+const { site, profile } = Astro.props.content;
+const sections = Object.entries(site.sections).map(([id, section]) => ({ id, ...section }));
+---
+
+<header class="sticky top-0 z-40 border-b border-rule bg-white">
+  <div class="wrap flex h-16 items-center justify-between gap-2 md:h-18">
+    <a href="#main" class="flex min-h-11 items-center gap-2 text-navy sm:gap-3">
+      <Mark />
+      <span class="leading-tight whitespace-nowrap">
+        <span class="block font-bold">{profile.name}</span>
+        <span class="block text-xs text-muted" lang="en">{profile.nameEn}</span>
+      </span>
+    </a>
+
+    <div class="flex items-center gap-1 sm:gap-2 lg:gap-8">
+      <nav aria-label={site.navLabel} class="hidden lg:block">
+        <ul class="flex gap-7" lang="en">
+          {
+            sections
+              .filter((section) => section.inNav)
+              .map((section) => (
+                <li>
+                  <a href={`#${section.id}`} class="block py-2 font-medium text-navy decoration-deck decoration-2 underline-offset-8 hover:underline">
+                    {section.title}
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </nav>
+
+      <a href="#contact" class="button min-h-11 bg-navy px-3 text-sm sm:px-4 text-white hover:bg-deck md:px-5">{site.contactCta}</a>
+
+      <details id="menu" class="group lg:hidden">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center text-navy [&::-webkit-details-marker]:hidden">
+          <span class="sr-only">{site.menuLabel}</span>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path class="group-open:hidden" d="M3 8h18M3 16h18"></path>
+            <path class="hidden group-open:inline" d="m5 5 14 14M19 5 5 19"></path>
+          </svg>
+        </summary>
+        <nav aria-label={site.navLabel} class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-rule bg-white">
+          <ul class="wrap py-3" lang="en">
+            {
+              sections.map((section) => (
+                <li class="border-b border-rule last:border-0">
+                  <a href={`#${section.id}`} class="block py-3 text-lg font-medium text-navy">
+                    {section.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // 開閉自体は <details> が担う。リンク選択・Esc・外側クリックで閉じる処理だけを補う。
+  const menu = document.querySelector<HTMLDetailsElement>("#menu");
+  document.addEventListener("click", ({ target }) => {
+    if (!menu?.open || !(target instanceof Element)) return;
+    if (target.closest("a") || !menu.contains(target)) menu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector("summary")?.focus();
+  });
+</script>
