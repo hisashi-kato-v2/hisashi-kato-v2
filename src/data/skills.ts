@@ -1,5 +1,5 @@
 export const skills = {
-  lead: "技術は課題に合わせて選びます。実務で扱ってきた主なものです。",
+  lead: "実務で使ってきた主な技術です。",
   groups: [
     {
       name: "Frontend",

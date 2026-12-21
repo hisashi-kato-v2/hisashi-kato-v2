@@ -247,7 +247,7 @@ const stages: CareerStage[] = [
 ];
 
 export const experiences = {
-  lead: "SIer、事業会社、フリーランスと立場を変えながら、2016年から開発に携わっています。",
+  lead: "2016年から、SIer・事業会社・フリーランスとして開発に携わっています。",
   note: "守秘義務に配慮し、企業名とサービス名は伏せて掲載しています。",
   labels: { result: "主な成果", details: "担当内容と使用技術", detailsWithoutTech: "担当内容", work: "主な取り組み", tech: "使用技術" },
   stages,

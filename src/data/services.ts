@@ -1,5 +1,5 @@
 export const services = {
-  lead: "開発だけ、企画だけ、と切り分けずにご相談いただけます。",
+  lead: "企画と開発をまとめてご相談いただけます。",
 
   challenges: {
     title: "こんな課題はありませんか？",
@@ -15,7 +15,7 @@ export const services = {
 
   /** 対応範囲の図。from / to は steps の番号（1始まり、両端を含む） */
   coverage: {
-    title: "課題の整理から、実装と改善まで",
+    title: "課題整理から実装・改善まで",
     steps: ["課題整理", "要件定義", "仕様・画面設計", "技術選定・設計", "実装", "改善"],
     ranges: [
       { label: "実装だけを依頼する場合", from: 5, to: 5, emphasis: false },
