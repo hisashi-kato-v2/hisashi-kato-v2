@@ -1,6 +1,8 @@
 export const profile = {
   name: "加藤 恒",
   nameEn: "Hisashi Kato",
+  /** 名前で検索されたときに同一人物と判断してもらうための別表記（構造化データ用） */
+  alternateNames: ["加藤恒", "かとう ひさし", "Kato Hisashi"],
   jobTitle: "フリーランスソフトウェアエンジニア / テクニカルPdM",
   jobTitleEn: "Freelance Software Engineer / Technical PdM",
   location: "東京都",

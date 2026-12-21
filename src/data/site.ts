@@ -5,6 +5,11 @@ export const site = {
   description:
     "ソフトウェアエンジニアとテクニカルPdMの両方の経験を持つフリーランス、加藤 恒のサイトです。新規プロダクトの要件定義から設計・実装、既存システムの刷新、AI活用まで、業務委託で支援します。",
   ogImageAlt: "加藤 恒 — ビジネスとテクノロジーをつなぎ、プロダクトを前に進める。",
+  /**
+   * Google Search Console の所有権確認（HTMLタグ方式）。
+   * 発行されたタグの content の値だけを入れる。未設定なら null
+   */
+  googleSiteVerification: "-rnbu-Q_fgovM2OzKjFQLl-TjvFgMezpxMmTIP4qgFc" as string | null,
   skipLink: "本文へ移動",
   menuLabel: "メニュー",
   navLabel: "メインナビゲーション",

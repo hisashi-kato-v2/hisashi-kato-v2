@@ -33,12 +33,12 @@ pnpm dev
 | --- | --- |
 | **募集状況・稼働開始時期・契約条件** | `availability.ts` |
 | **メールアドレス・フォーム・SNS** | `socials.ts` |
-| プロフィール、キャッチコピー、趣味 | `profile.ts` |
+| プロフィール、キャッチコピー、趣味、名前の別表記 | `profile.ts` |
 | 企業の課題、サービス、対応範囲の図 | `services.ts` |
 | 代表実績 | `achievements.ts` |
 | 職務経歴 | `experiences.ts` |
 | 技術スタック | `skills.ts` |
-| ページタイトル、説明文、ボタン、ナビゲーション | `site.ts` |
+| ページタイトル、説明文、ボタン、ナビゲーション、Search Console の確認タグ | `site.ts` |
 
 - 募集状況は `availability.ts` の `status` を `open` / `limited` / `closed` に変えると、Hero と Availability の両方に反映されます。
 - 連絡先は `null` の間は表示されません。SNSのリンクに `cta` を付けると、問い合わせ用のボタンになります。`email`、`formUrl`、`cta` 付きのリンクが1つもないと「準備中」と表示され、ビルド時に警告が出ます。
@@ -67,6 +67,17 @@ pnpm dev
 canonical、OGP、sitemap、リンクのパスは公開先に合わせて自動で切り替わります。コードの変更は不要です。
 
 サブパスで公開している間、`robots.txt` は `/hisashi-kato-v2/robots.txt` に置かれます。クローラーが参照するのはドメイン直下だけなので、有効になるのは独自ドメインの設定後です。それまでは Google Search Console に `sitemap-index.xml` を直接登録してください。
+
+### Google Search Console に登録する
+
+1. [Search Console](https://search.google.com/search-console) で「プロパティを追加」を開き、**URL プレフィックス** に公開URL（`https://hisashi-kato-v2.github.io/hisashi-kato-v2/`）を入力する。ドメインプロパティは DNS を設定できる独自ドメインでしか使えません
+2. 確認方法で **HTML タグ** を選び、表示されたタグの `content="…"` の値をコピーする
+3. `src/data/site.ts` の `googleSiteVerification` にその値を入れて `main` に push する
+4. 公開が終わったら Search Console で「確認」を押す
+5. 左メニューの **サイトマップ** に `sitemap-index.xml` と入力して送信する
+6. **URL 検査** で公開URLを入力し、「インデックス登録をリクエスト」を押す
+
+確認タグは公開されても問題のない値です。確認後も削除しないでください（削除すると所有権が外れます）。独自ドメインに移ったら、新しいURLで同じ手順をやり直します。
 
 ## 構成
 

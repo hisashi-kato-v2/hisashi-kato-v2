@@ -17,7 +17,7 @@ const profileUrls = contact.links.flatMap((link) => link.url ?? []);
 const person = {
   "@type": "Person",
   name: profile.name,
-  alternateName: profile.nameEn,
+  alternateName: [profile.nameEn, ...profile.alternateNames],
   jobTitle: profile.jobTitleEn.split(" / "),
   description: site.description,
   url: canonical,
@@ -46,6 +46,7 @@ const jsonLd = JSON.stringify(profilePage).replaceAll("<", "\\u003c");
     <meta name="description" content={site.description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#ffffff" />
+    {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
