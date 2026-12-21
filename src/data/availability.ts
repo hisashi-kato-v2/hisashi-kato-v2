@@ -52,6 +52,7 @@ export const availability = {
   termsTitle: "希望する契約条件",
   terms: [
     { label: "契約", value: "業務委託契約（企業との直接契約を歓迎）" },
+    { label: "インボイス", value: "適格請求書発行事業者として登録済み" },
     { label: "働き方", value: "リモートワーク中心" },
     { label: "稼働", value: "柔軟に相談可能" },
     { label: "開始時期", value: startFrom },
