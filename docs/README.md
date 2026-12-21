@@ -33,7 +33,7 @@ pnpm dev
 | --- | --- |
 | **募集状況・稼働開始時期・契約条件** | `availability.ts` |
 | **メールアドレス・フォーム・SNS** | `socials.ts` |
-| プロフィール、キャッチコピー、社会活動 | `profile.ts` |
+| プロフィール、キャッチコピー、趣味 | `profile.ts` |
 | 企業の課題、サービス、対応範囲の図 | `services.ts` |
 | 代表実績 | `achievements.ts` |
 | 職務経歴 | `experiences.ts` |
