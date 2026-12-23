@@ -34,6 +34,10 @@ const profilePage = {
   inLanguage: site.lang,
   mainEntity: person,
 };
+const gtmId = import.meta.env.PROD ? site.googleTagManagerId : null;
+const gtmSnippet = gtmId
+  ? `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});`
+  : null;
 const jsonLd = JSON.stringify(profilePage).replaceAll("<", "\\u003c");
 ---
 
@@ -41,6 +45,7 @@ const jsonLd = JSON.stringify(profilePage).replaceAll("<", "\\u003c");
 <html lang={site.lang}>
   <head>
     <meta charset="utf-8" />
+    {gtmSnippet && <script is:inline set:html={gtmSnippet} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
@@ -67,6 +72,18 @@ const jsonLd = JSON.stringify(profilePage).replaceAll("<", "\\u003c");
     <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
   <body>
+    {
+      gtmId && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+            title="Google Tag Manager"></iframe>
+        </noscript>
+      )
+    }
     <a href="#main" class="button fixed top-2 left-2 z-50 -translate-y-24 bg-navy text-white focus:translate-y-0">
       {site.skipLink}
     </a>

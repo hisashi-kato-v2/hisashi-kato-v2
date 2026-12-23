@@ -38,7 +38,7 @@ pnpm dev
 | 代表実績 | `achievements.ts` |
 | 職務経歴 | `experiences.ts` |
 | 技術スタック | `skills.ts` |
-| ページタイトル、説明文、ボタン、ナビゲーション、Search Console の確認タグ | `site.ts` |
+| ページタイトル、説明文、ボタン、ナビゲーション、Search Console の確認タグ、GTM のコンテナID | `site.ts` |
 
 - 募集状況は `availability.ts` の `status` を `open` / `limited` / `closed` に変えると、Hero と Availability の両方に反映されます。
 - 連絡先は `null` の間は表示されません。SNSのリンクに `cta` を付けると、問い合わせ用のボタンになります。`email`、`formUrl`、`cta` 付きのリンクが1つもないと「準備中」と表示され、ビルド時に警告が出ます。
@@ -67,6 +67,15 @@ pnpm dev
 canonical、OGP、sitemap、リンクのパスは公開先に合わせて自動で切り替わります。コードの変更は不要です。
 
 サブパスで公開している間、`robots.txt` は `/hisashi-kato-v2/robots.txt` に置かれます。クローラーが参照するのはドメイン直下だけなので、有効になるのは独自ドメインの設定後です。それまでは Google Search Console に `sitemap-index.xml` を直接登録してください。
+
+### アクセス解析（Google タグマネージャー）
+
+`src/data/site.ts` の `googleTagManagerId` に GTM のコンテナID を入れると、本番ビルドでだけ GTM を読み込み、フッターに Google アナリティクスを使っている旨の告知を出します。GA4 の計測タグは GTM の管理画面で設定します。
+
+1. GTM で「タグ」→「新規」→「Google タグ」を選び、GA4 の測定ID（`G-…`）を入力する
+2. トリガーに「Initialization - All Pages」（または All Pages）を選んで保存する
+3. 「プレビュー」で公開URLを開き、タグが発火することを確かめる
+4. 「公開」を押してコンテナを公開する
 
 ### Google Search Console に登録する
 

@@ -10,6 +10,17 @@ export const site = {
    * 発行されたタグの content の値だけを入れる。未設定なら null
    */
   googleSiteVerification: "-rnbu-Q_fgovM2OzKjFQLl-TjvFgMezpxMmTIP4qgFc" as string | null,
+  /**
+   * Google タグマネージャーのコンテナID（GTM-…）。GA4 などのタグは GTM 側で設定する。
+   * 本番ビルドでだけ読み込む。未設定なら null
+   */
+  googleTagManagerId: "GTM-N8WJMGBB" as string | null,
+  /** アクセス解析を使っていることの告知（Google アナリティクスの規約で必要） */
+  analyticsNotice: {
+    text: "当サイトでは、アクセス解析のために Google アナリティクスを使用しています。データの収集には Cookie を利用しています。",
+    linkLabel: "Google によるデータの使用について",
+    url: "https://policies.google.com/technologies/partner-sites?hl=ja",
+  },
   skipLink: "本文へ移動",
   menuLabel: "メニュー",
   navLabel: "メインナビゲーション",

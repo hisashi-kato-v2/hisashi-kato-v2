@@ -3,6 +3,7 @@ import type { SiteContent } from "../data/index.ts";
 
 type Props = { content: SiteContent };
 const { site, profile } = Astro.props.content;
+const showAnalyticsNotice = Boolean(site.googleTagManagerId);
 ---
 
 <footer class="bg-navy text-white">
@@ -11,5 +12,15 @@ const { site, profile } = Astro.props.content;
       <p>© {new Date().getFullYear()} <span lang="en">{profile.nameEn}</span></p>
       <a href="#main" class="text-link inline-block py-2 focus-visible:outline-white">{site.backToTop}</a>
     </div>
+    {
+      showAnalyticsNotice && (
+        <p class="pb-8 text-xs leading-relaxed text-white/75">
+          {site.analyticsNotice.text}
+          <a href={site.analyticsNotice.url} class="text-link ml-1 focus-visible:outline-white" rel="noopener">
+            {site.analyticsNotice.linkLabel}
+          </a>
+        </p>
+      )
+    }
   </div>
 </footer>
