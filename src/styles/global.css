@@ -26,6 +26,10 @@
     overflow-wrap: anywhere;
   }
 
+  html:lang(en) body {
+    line-height: 1.7;
+  }
+
   h1,
   h2,
   h3,

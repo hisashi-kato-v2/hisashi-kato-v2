@@ -3,13 +3,14 @@ import { getImage } from "astro:assets";
 import photo from "../assets/profile.jpg";
 import "../styles/global.css";
 import type { SiteContent } from "../data/index.ts";
+import { languages } from "../data/site.ts";
 import { withBase } from "../lib/url.ts";
 
 type Props = { content: SiteContent };
 
 const { site, profile, services, skills, contact } = Astro.props.content;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(withBase("og.png"), Astro.site).href;
+const ogImage = new URL(withBase(site.ogImage), Astro.site).href;
 
 const photoUrl = new URL((await getImage({ src: photo, width: 800 })).src, Astro.site).href;
 const profileUrls = contact.links.flatMap((link) => link.url ?? []);
@@ -17,7 +18,7 @@ const profileUrls = contact.links.flatMap((link) => link.url ?? []);
 const person = {
   "@type": "Person",
   name: profile.name,
-  alternateName: [profile.nameEn, ...profile.alternateNames],
+  alternateName: [profile.nameEn, ...profile.alternateNames].filter((name) => name !== profile.name),
   jobTitle: profile.jobTitleEn.split(" / "),
   description: site.description,
   url: canonical,
@@ -50,6 +51,8 @@ const jsonLd = JSON.stringify(profilePage).replaceAll("<", "\\u003c");
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
     <link rel="canonical" href={canonical} />
+    {languages.map(({ lang, path }) => <link rel="alternate" hreflang={lang} href={new URL(withBase(path), Astro.site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(withBase(""), Astro.site).href} />
     <meta name="theme-color" content="#ffffff" />
     {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
 

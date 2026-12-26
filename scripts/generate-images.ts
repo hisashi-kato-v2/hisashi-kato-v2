@@ -4,6 +4,7 @@
  */
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
+import { en } from "../src/data/en.ts";
 import { profile } from "../src/data/profile.ts";
 
 const NAVY = "#12284b";
@@ -22,18 +23,26 @@ const towers = [150, 450, 750, 1050]
   })
   .join("");
 
-const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none">
+/** キャッチコピーは2行で描く */
+const drawOg = (name: string, jobTitle: string, headline: [string, string], size: number, file: string) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none">
   <rect width="1200" height="630" fill="#fff"/>
   <g font-family="Hiragino Sans" fill="${NAVY}" font-weight="700">
-    <text x="72" y="104" font-size="30">${profile.name}<tspan dx="20" font-size="24" font-weight="400" fill="#566171">${profile.jobTitleEn}</tspan></text>
-    <text x="70" y="218" font-size="64">${a}${b}</text>
-    <text x="70" y="312" font-size="64">${c}${d}</text>
+    <text x="72" y="104" font-size="30">${name}<tspan dx="20" font-size="24" font-weight="400" fill="#566171">${jobTitle}</tspan></text>
+    <text x="70" y="218" font-size="${size}">${headline[0]}</text>
+    <text x="70" y="312" font-size="${size}">${headline[1]}</text>
   </g>
   ${towers}
   <path d="M0 575H1200" stroke="${DECK}" stroke-width="7"/>
 </svg>`;
 
-await sharp(Buffer.from(og)).png({ palette: true }).toFile("public/og.png");
+  return sharp(Buffer.from(svg)).png({ palette: true }).toFile(`public/${file}`);
+};
+
+const [enHeadline] = en.profile.headline;
+const enBreak = enHeadline.indexOf(" to move");
+await drawOg(profile.name, profile.jobTitleEn, [a + b, c + d], 64, "og.png");
+await drawOg(en.profile.name, en.profile.jobTitleEn, [enHeadline.slice(0, enBreak), enHeadline.slice(enBreak + 1)], 56, "og-en.png");
 
 const icon = await readFile("public/favicon.svg");
 await sharp(icon, { density: 600 }).resize(48).png().toFile("public/favicon-48.png");

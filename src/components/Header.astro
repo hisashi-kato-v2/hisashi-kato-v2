@@ -1,10 +1,13 @@
 ---
 import type { SiteContent } from "../data/index.ts";
+import { languages } from "../data/site.ts";
+import { withBase } from "../lib/url.ts";
 import Mark from "./Mark.astro";
 
 type Props = { content: SiteContent };
 const { site, profile } = Astro.props.content;
 const sections = Object.entries(site.sections).map(([id, section]) => ({ id, inNav: section.inNav, title: "navTitle" in section ? section.navTitle : section.title }));
+const otherLanguages = languages.filter(({ lang }) => lang !== site.lang);
 ---
 
 <header class="sticky top-0 z-40 border-b border-rule bg-white">
@@ -13,7 +16,7 @@ const sections = Object.entries(site.sections).map(([id, section]) => ({ id, inN
       <Mark />
       <span class="leading-tight whitespace-nowrap">
         <span class="block font-bold">{profile.name}</span>
-        <span class="block text-xs text-muted" lang="en">{profile.nameEn}</span>
+        {profile.nameEn !== profile.name && <span class="block text-xs text-muted" lang="en">{profile.nameEn}</span>}
       </span>
     </a>
 
@@ -34,6 +37,14 @@ const sections = Object.entries(site.sections).map(([id, section]) => ({ id, inN
         </ul>
       </nav>
 
+      {
+        otherLanguages.map(({ lang, label, path }) => (
+          <a href={withBase(path)} lang={lang} hreflang={lang} class="text-link hidden px-2 py-2 text-sm text-navy sm:block">
+            {label}
+          </a>
+        ))
+      }
+
       <a href="#contact" class="button min-h-11 bg-navy px-3 text-sm sm:px-4 text-white hover:bg-deck md:px-5">{site.contactCta}</a>
 
       <details id="menu" class="group lg:hidden">
@@ -51,6 +62,15 @@ const sections = Object.entries(site.sections).map(([id, section]) => ({ id, inN
                 <li class="border-b border-rule last:border-0">
                   <a href={`#${section.id}`} class="block py-3 text-lg font-medium text-navy">
                     {section.title}
+                  </a>
+                </li>
+              ))
+            }
+            {
+              otherLanguages.map(({ lang, label, path }) => (
+                <li class="sm:hidden">
+                  <a href={withBase(path)} lang={lang} hreflang={lang} class="block py-3 text-lg text-navy underline">
+                    {label}
                   </a>
                 </li>
               ))

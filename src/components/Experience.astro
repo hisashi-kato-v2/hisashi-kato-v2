@@ -1,8 +1,8 @@
 ---
-import type { SiteContent } from "../data/index.ts";
+import type { JaContent } from "../data/index.ts";
 import Section from "./Section.astro";
 
-type Props = { content: SiteContent };
+type Props = { content: JaContent };
 const { site, experiences } = Astro.props.content;
 const { labels } = experiences;
 ---

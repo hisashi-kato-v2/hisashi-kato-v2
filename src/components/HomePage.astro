@@ -1,5 +1,5 @@
 ---
-import type { SiteContent } from "../data/index.ts";
+import type { JaContent } from "../data/index.ts";
 import Layout from "../layouts/Layout.astro";
 import About from "./About.astro";
 import Achievements from "./Achievements.astro";
@@ -12,7 +12,7 @@ import Hero from "./Hero.astro";
 import Services from "./Services.astro";
 import TechStack from "./TechStack.astro";
 
-type Props = { content: SiteContent };
+type Props = { content: JaContent };
 const { content } = Astro.props;
 ---
 

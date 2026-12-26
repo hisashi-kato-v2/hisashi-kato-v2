@@ -14,10 +14,12 @@ const { site, achievements } = Astro.props.content;
           <p class="text-muted">{item.category}</p>
           <h3 class="mt-2 text-xl md:text-2xl">{item.title}</h3>
           <p class="mt-4 max-w-[36em]">{item.text}</p>
-          <a href={`#${item.experienceId}`} class="text-link mt-3 inline-block py-2 font-medium text-navy">
-            {achievements.linkLabel}
-            <span class="sr-only">（{item.category}）</span>
-          </a>
+          {item.experienceId && (
+            <a href={`#${item.experienceId}`} class="text-link mt-3 inline-block py-2 font-medium text-navy">
+              {achievements.linkLabel}
+              <span class="sr-only">（{item.category}）</span>
+            </a>
+          )}
         </li>
       ))
     }

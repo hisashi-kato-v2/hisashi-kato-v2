@@ -37,6 +37,7 @@ pnpm dev
 | 企業の課題、サービス、対応範囲の図 | `services.ts` |
 | 代表実績 | `achievements.ts` |
 | 職務経歴 | `experiences.ts` |
+| **英語版（/en/）の文言** | `en.ts` |
 | 技術スタック | `skills.ts` |
 | ページタイトル、説明文、ボタン、ナビゲーション、Search Console の確認タグ、GTM のコンテナID | `site.ts` |
 
@@ -44,6 +45,7 @@ pnpm dev
 - 連絡先は `null` の間は表示されません。SNSのリンクに `cta` を付けると、問い合わせ用のボタンになります。`email`、`formUrl`、`cta` 付きのリンクが1つもないと「準備中」と表示され、ビルド時に警告が出ます。
 - 問い合わせフォームを公開したら `socials.ts` の `formUrl` にURLを入れます。最優先のボタンとして表示されます。
 - 実務経験のある領域と、これから取り組みたい領域は分けて書きます（`services.ts` の `exploring`、`availability.ts` の `interests`）。
+- 英語版は全訳ではなく要約です。募集状況の `status`、技術スタック、連絡先のURLは日本語版と共通で、それ以外の文言は `en.ts` で個別に直します。経歴やサービス、契約条件を変えたら `en.ts` も見直してください。
 - 写真は `src/assets/profile.jpg` を差し替えます（縦横比 5:6、位置情報などのEXIFは削除しておく）。
 - 氏名やキャッチコピーを変えたら `pnpm og` を実行し、`public/` の画像もコミットしてください。
 
@@ -105,7 +107,7 @@ src/
 
 ## 今後の拡張
 
-- **英語版**: `src/data/` と同じ型のコンテンツ `en` を用意し、`src/pages/en/index.astro` で `<HomePage content={en} />` を表示します。公開時に `Layout.astro` へ `hreflang` を追加してください。
+- **英語版の拡充**: 現在は要約版です。職務経歴も載せる場合は `en.ts` に `experiences` を加え、`src/components/EnglishPage.astro` に `Experience` を追加します。
 - **ブログ・コラム、個人開発プロダクト**: Astro の Content Collections と `src/pages/` へのページ追加で対応できます。
 - **プロジェクト詳細ページ**: `experiences.ts` の各案件に `id` があります。`src/pages/projects/[id].astro` を追加して `getStaticPaths` で使います。
 - **アクセス解析**: `src/layouts/Layout.astro` の `<head>` に計測タグを追加します。Cookie を使うサービスの場合は、プライバシーポリシーと同意の要否も確認してください。

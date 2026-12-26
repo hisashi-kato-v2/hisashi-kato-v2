@@ -13,7 +13,7 @@ const { site, profile, availability } = Astro.props.content;
       <p class="text-xl leading-tight font-bold tracking-[0.06em] uppercase md:text-2xl">{profile.nameEn}</p>
       <p class="mt-1.5 text-[0.9375rem] leading-snug font-medium text-muted md:text-lg">{profile.jobTitleEn}</p>
     </div>
-    <h1 id="hero-title" class="text-[min(8vw,3rem)] leading-[1.4] tracking-[0.01em] [text-wrap:wrap] sm:text-[clamp(2rem,5.3vw,4.25rem)] sm:leading-[1.35]">
+    <h1 id="hero-title" class="text-[min(8vw,3rem)] leading-[1.4] tracking-[0.01em] [text-wrap:wrap] sm:text-[clamp(2rem,5.3vw,4.25rem)] sm:leading-[1.35] [&:lang(en)]:leading-[1.15] [&:lang(en)]:tracking-[-0.02em]">
       {profile.headline.map((phrase) => <span class="inline-block">{phrase}</span>)}
     </h1>
     <div class="mt-6 grid items-end gap-x-8 gap-y-8 md:mt-8 lg:grid-cols-12">

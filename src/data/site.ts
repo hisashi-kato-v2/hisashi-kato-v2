@@ -1,9 +1,16 @@
+/** 公開している言語。path は公開先のルートからのパス */
+export const languages = [
+  { lang: "ja", label: "日本語", path: "" },
+  { lang: "en", label: "English", path: "en/" },
+];
+
 export const site = {
   lang: "ja",
   ogLocale: "ja_JP",
   title: "加藤 恒 | フリーランスソフトウェアエンジニア・テクニカルPdM",
   description:
     "ソフトウェアエンジニアとテクニカルPdMの両方の経験を持つフリーランス、加藤 恒のサイトです。新規プロダクトの要件定義から設計・実装、既存システムの刷新、AI活用まで、業務委託で支援します。",
+  ogImage: "og.png",
   ogImageAlt: "加藤 恒 — ビジネスとテクノロジーをつなぎ、プロダクトを前に進める。",
   /**
    * Google Search Console の所有権確認（HTMLタグ方式）。
